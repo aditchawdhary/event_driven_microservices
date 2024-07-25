@@ -4,6 +4,7 @@ import com.microservices.demo.config.TwitterToKafkaServiceConfigData;
 import com.microservices.demo.twitter.to.kakfa.service.exception.TwitterToKafkaServiceException;
 import com.microservices.demo.twitter.to.kakfa.service.listener.TwitterKafkaStatusListener;
 import com.microservices.demo.twitter.to.kakfa.service.runner.StreamRunner;
+import java.security.SecureRandom;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -29,7 +30,7 @@ public class MockKafkaStreamRunner implements StreamRunner {
     private final TwitterToKafkaServiceConfigData twitterToKafkaServiceConfigData;
     private final TwitterKafkaStatusListener twitterKafkaStatusListener;
 
-    private static final Random RANDOM = new Random();
+    private static final Random RANDOM = new SecureRandom();
 
     public static final String[] WORDS = new String[] {
             "Lorem",
