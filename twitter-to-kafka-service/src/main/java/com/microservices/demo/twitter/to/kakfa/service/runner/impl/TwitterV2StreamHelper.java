@@ -2,6 +2,7 @@ package com.microservices.demo.twitter.to.kakfa.service.runner.impl;
 
 import com.microservices.demo.config.TwitterToKafkaServiceConfigData;
 import com.microservices.demo.twitter.to.kakfa.service.listener.TwitterKafkaStatusListener;
+import io.github.pixee.security.BoundedLineReader;
 import org.apache.http.client.HttpClient;
 import org.apache.http.HttpEntity;
 import org.apache.http.client.config.CookieSpecs;
@@ -69,9 +70,9 @@ public class TwitterV2StreamHelper {
         HttpEntity entity = response.getEntity();
         if (entity != null) {
             BufferedReader reader = new BufferedReader(new InputStreamReader(entity.getContent()));
-            String line = reader.readLine();
+            String line = BoundedLineReader.readLine(reader, 5_000_000);
             while (line != null) {
-                line = reader.readLine();
+                line = BoundedLineReader.readLine(reader, 5_000_000);
                 if (!line.isEmpty()){
                     String tweet = getFormattedTweet(line);
                     Status status = null;
